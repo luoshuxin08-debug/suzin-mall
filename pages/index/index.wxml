@@ -1,0 +1,88 @@
+<view class="page home-page">
+    <view class="topbar">
+        <view class="brand">
+            <text class="brand-mark">✦</text>
+            <text class="brand-name">金三角修车mall</text>
+        </view>
+        <view class="nav">
+            <navigator url="/pages/index/index" class="nav-link active" open-type="reLaunch">首页</navigator>
+            <navigator url="/pages/products/products" class="nav-link">产品</navigator>
+            <navigator url="/pages/contact/contact" class="nav-link">联系我们</navigator>
+        </view>
+    </view>
+
+    <view class="hero">
+        <text class="hero-kicker">JIANSANJIAO REPAIR MALL</text>
+        <text class="hero-title">修车配件 · 一站配齐</text>
+        <text class="hero-sub">打气筒、车篮、刹车片、维修工具……明码标价，即选即用。</text>
+        <view class="hero-actions">
+            <navigator url="/pages/products/products" class="hero-btn primary">浏览全部配件</navigator>
+            <navigator url="/pages/contact/contact" class="hero-btn ghost">到店咨询</navigator>
+        </view>
+    </view>
+
+    <view class="section-heading">
+        <text class="section-title">🛍 热销产品</text>
+        <text class="section-line"></text>
+    </view>
+
+    <view class="product-grid" wx:if="{{hotProducts.length > 0}}">
+        <view class="product-card" wx:for="{{hotProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+            <image class="product-image" src="{{item.imagePath}}" mode="aspectFill" />
+            <view class="product-info">
+                <text class="product-name">{{item.name}}</text>
+                <text class="product-desc">{{item.description}}</text>
+                <view class="product-bottom">
+                    <text class="product-price">{{item.priceText}}</text>
+                    <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}">+</view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <view class="state-card" wx:elif="{{loading}}">
+        <view class="spinner"></view>
+        <text class="state-title">正在加载配件</text>
+        <text class="state-description">马上为你呈现热销好物。</text>
+    </view>
+
+    <view class="state-card" wx:elif="{{error}}">
+        <text class="state-title">加载失败</text>
+        <text class="state-description">{{error}}</text>
+        <view class="ghost-button retry-button" bindtap="loadProducts">重新加载</view>
+    </view>
+
+    <view class="state-card" wx:else>
+        <text class="state-title">暂无热销配件</text>
+        <text class="state-description">新品正在上架，敬请期待。</text>
+    </view>
+
+    <view class="section-heading contact-heading">
+        <text class="section-title">📍 联系我们</text>
+        <text class="section-line"></text>
+    </view>
+
+    <view class="contact-grid">
+        <view class="contact-card">
+            <text class="contact-icon">⌖</text>
+            <text class="contact-label">店铺地址</text>
+            <text class="contact-value">朔城俊光照明路171号</text>
+        </view>
+        <view class="contact-card" bindtap="makeCall">
+            <text class="contact-icon">☎</text>
+            <text class="contact-label">联系电话</text>
+            <text class="contact-value">13729711002</text>
+        </view>
+        <view class="contact-card">
+            <text class="contact-icon">◷</text>
+            <text class="contact-label">营业时间</text>
+            <text class="contact-value">每天 08:00-20:30</text>
+        </view>
+    </view>
+
+    <view class="cart-fab" bindtap="goCart">
+        <text class="cart-fab-icon">🛒</text>
+        <text class="cart-fab-text">购物车</text>
+        <text wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</text>
+    </view>
+</view>

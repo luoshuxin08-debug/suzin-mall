@@ -1,0 +1,34 @@
+<view class="page contact-page">
+    <view class="contact-hero">
+        <text class="contact-title">📍 联系我们</text>
+        <text class="contact-sub">到店选购、安装咨询、配件询价都欢迎联系</text>
+    </view>
+
+    <view class="contact-grid">
+        <view class="contact-card card">
+            <text class="contact-icon">⌖</text>
+            <text class="contact-label">店铺地址</text>
+            <text class="contact-value">朔城俊光照明路171号</text>
+        </view>
+        <view class="contact-card card" bindtap="makeCall">
+            <text class="contact-icon">☎</text>
+            <text class="contact-label">联系电话</text>
+            <text class="contact-value accent">13729711002</text>
+            <text class="contact-action">点击拨号</text>
+        </view>
+        <view class="contact-card card">
+            <text class="contact-icon">◷</text>
+            <text class="contact-label">营业时间</text>
+            <text class="contact-value">每天 08:00-20:30</text>
+        </view>
+    </view>
+
+    <view class="service-card card">
+        <text class="service-title">店内服务</text>
+        <text class="service-line">· 自行车 / 电动自行车常用配件销售</text>
+        <text class="service-line">· 打气、补胎、刹车调试等现场咨询</text>
+        <text class="service-line">· 按采购清单快速配货</text>
+    </view>
+
+    <view class="primary-button shop-button" bindtap="goProducts">去看看配件</view>
+</view>

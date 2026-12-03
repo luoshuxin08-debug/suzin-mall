@@ -1,0 +1,259 @@
+.home-page {
+    padding-top: 0;
+}
+
+.topbar {
+    display: flex;
+    height: 96rpx;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2rpx solid #f59e0b;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+}
+
+.brand-mark {
+    margin-right: 10rpx;
+    color: #f59e0b;
+    font-size: 32rpx;
+}
+
+.brand-name {
+    color: #f59e0b;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    margin-left: 24rpx;
+    color: #b8c9d6;
+    font-size: 24rpx;
+}
+
+.nav-link.active {
+    color: #f59e0b;
+}
+
+.hero {
+    display: flex;
+    margin: 40rpx 0 48rpx;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-kicker {
+    color: #f59e0b;
+    font-size: 20rpx;
+    letter-spacing: 4rpx;
+}
+
+.hero-title {
+    margin-top: 18rpx;
+    font-size: 52rpx;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.hero-sub {
+    margin-top: 16rpx;
+    color: #9eb4c6;
+    font-size: 25rpx;
+    line-height: 1.7;
+}
+
+.hero-actions {
+    display: flex;
+    margin-top: 32rpx;
+    width: 100%;
+    gap: 20rpx;
+}
+
+.hero-btn {
+    flex: 1;
+}
+
+.section-heading {
+    display: flex;
+    margin: 36rpx 0 24rpx;
+    flex-direction: column;
+    align-items: center;
+}
+
+.section-title {
+    color: #f59e0b;
+    font-size: 34rpx;
+    font-weight: 700;
+}
+
+.section-line {
+    margin-top: 12rpx;
+    width: 52rpx;
+    height: 4rpx;
+    border-radius: 4rpx;
+    background: #f59e0b;
+}
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20rpx;
+}
+
+.product-card {
+    box-sizing: border-box;
+    width: calc((100% - 20rpx) / 2);
+    overflow: hidden;
+    border: 2rpx solid #2c4b63;
+    border-radius: 24rpx;
+    background: #1d3a52;
+}
+
+.product-image {
+    display: block;
+    width: 100%;
+    height: 260rpx;
+    background: #18334a;
+}
+
+.product-info {
+    padding: 20rpx;
+}
+
+.product-name {
+    display: block;
+    font-size: 28rpx;
+    font-weight: 600;
+}
+
+.product-desc {
+    display: block;
+    margin-top: 8rpx;
+    color: #9eb4c6;
+    font-size: 22rpx;
+    line-height: 1.5;
+    min-height: 66rpx;
+}
+
+.product-bottom {
+    display: flex;
+    margin-top: 14rpx;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-price {
+    color: #f59e0b;
+    font-size: 30rpx;
+    font-weight: 700;
+}
+
+.add-btn {
+    display: flex;
+    width: 52rpx;
+    height: 52rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f59e0b;
+    color: #142a3d;
+    font-size: 36rpx;
+    font-weight: 700;
+}
+
+.retry-button {
+    margin-top: 24rpx;
+    width: 240rpx;
+}
+
+.contact-heading {
+    margin-top: 56rpx;
+}
+
+.contact-grid {
+    display: flex;
+    gap: 16rpx;
+}
+
+.contact-card {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    min-height: 190rpx;
+    padding: 24rpx 16rpx;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2rpx solid #2c4b63;
+    border-radius: 20rpx;
+    background: #1d3a52;
+    text-align: center;
+}
+
+.contact-icon {
+    color: #f59e0b;
+    font-size: 38rpx;
+}
+
+.contact-label {
+    margin-top: 12rpx;
+    color: #eaf1f6;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.contact-value {
+    margin-top: 8rpx;
+    color: #9eb4c6;
+    font-size: 20rpx;
+    line-height: 1.4;
+}
+
+.cart-fab {
+    position: fixed;
+    right: 28rpx;
+    bottom: 36rpx;
+    z-index: 20;
+    display: flex;
+    height: 92rpx;
+    padding: 0 28rpx;
+    align-items: center;
+    border: 2rpx solid #f59e0b;
+    border-radius: 46rpx;
+    background: #f59e0b;
+    box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.3);
+}
+
+.cart-fab-icon {
+    font-size: 34rpx;
+}
+
+.cart-fab-text {
+    margin-left: 12rpx;
+    color: #142a3d;
+    font-size: 26rpx;
+    font-weight: 700;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8rpx;
+    right: -8rpx;
+    display: flex;
+    min-width: 36rpx;
+    height: 36rpx;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+    background: #e5484d;
+    color: #ffffff;
+    font-size: 20rpx;
+}

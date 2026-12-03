@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/products/products",
+    "pages/detail/detail",
+    "pages/cart/cart",
+    "pages/contact/contact",
+    "pages/login/login",
+    "pages/orders/orders"
+  ],
+  "window": {
+    "navigationBarTitleText": "金三角修车mall",
+    "navigationBarBackgroundColor": "#0f2233",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0f2233",
+    "backgroundTextStyle": "light"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}
