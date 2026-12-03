@@ -7,17 +7,10 @@
                 <text class="detail-name">{{product.name}}</text>
                 <text wx:if="{{product.hot}}" class="hot-tag">经典</text>
             </view>
-            <text class="detail-price">{{product.priceText}}</text>
             <text class="detail-desc">{{product.description}}</text>
 
             <view wx:if="{{product.specList.length > 0}}" class="spec-list">
                 <text class="spec-item" wx:for="{{product.specList}}" wx:key="*this">{{item}}</text>
-            </view>
-
-            <view class="stock-row">
-                <text class="stock-label">库存</text>
-                <text class="stock-value">{{product.stock}} 件</text>
-                <text class="stock-note">记于探店当天</text>
             </view>
         </view>
 
@@ -39,17 +32,5 @@
         <text class="state-title">{{error || '配件不存在'}}</text>
         <text class="state-description">返回产品列表看看其他配件吧。</text>
         <navigator url="/pages/products/products" class="ghost-button retry-button" open-type="reLaunch">返回产品列表</navigator>
-    </view>
-
-    <view wx:if="{{product}}" class="action-bar">
-        <view class="qty-control">
-            <view class="qty-btn" bindtap="changeQuantity" data-delta="-1">−</view>
-            <text class="qty-value">{{quantity}}</text>
-            <view class="qty-btn" bindtap="changeQuantity" data-delta="1">+</view>
-        </view>
-        <view class="action-buttons">
-            <view class="add-cart-btn" bindtap="addToCart">加入购物车</view>
-            <view class="buy-btn" bindtap="buyNow">记入清单</view>
-        </view>
     </view>
 </view>

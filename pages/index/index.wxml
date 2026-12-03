@@ -31,11 +31,6 @@
             <image class="product-image" src="{{item.imagePath}}" mode="aspectFill" />
             <view class="product-info">
                 <text class="product-name">{{item.name}}</text>
-                <text class="product-desc">{{item.description}}</text>
-                <view class="product-bottom">
-                    <text class="product-price">{{item.priceText}}</text>
-                    <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}">+</view>
-                </view>
             </view>
         </view>
     </view>
@@ -78,11 +73,5 @@
             <text class="contact-label">营业时间</text>
             <text class="contact-value">每天 08:00-20:30</text>
         </view>
-    </view>
-
-    <view class="cart-fab" bindtap="goCart">
-        <text class="cart-fab-icon">🛒</text>
-        <text class="cart-fab-text">购物车</text>
-        <text wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</text>
     </view>
 </view>

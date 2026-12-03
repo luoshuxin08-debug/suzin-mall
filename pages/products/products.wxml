@@ -21,8 +21,6 @@
         <text class="result-count">共 {{visibleProducts.length}} 件</text>
         <view class="sort-actions">
             <view class="sort-chip {{sort === 'default' ? 'active' : ''}}" bindtap="onSortTap" data-sort="default">默认</view>
-            <view class="sort-chip {{sort === 'priceAsc' ? 'active' : ''}}" bindtap="onSortTap" data-sort="priceAsc">价格↑</view>
-            <view class="sort-chip {{sort === 'priceDesc' ? 'active' : ''}}" bindtap="onSortTap" data-sort="priceDesc">价格↓</view>
         </view>
     </view>
 
@@ -35,11 +33,6 @@
                     <text wx:if="{{item.hot}}" class="hot-tag">经典</text>
                 </view>
                 <text class="product-category">{{item.category}}</text>
-                <text class="product-desc">{{item.description}}</text>
-                <view class="product-bottom">
-                    <text class="product-price">{{item.priceText}}</text>
-                    <view class="add-btn" catchtap="addToCart" data-id="{{item.id}}">+</view>
-                </view>
             </view>
         </view>
     </view>
@@ -59,11 +52,5 @@
     <view class="state-card" wx:else>
         <text class="state-title">没有找到相关配件</text>
         <text class="state-description">换个关键字或分类试试吧。</text>
-    </view>
-
-    <view class="cart-fab" bindtap="goCart">
-        <text class="cart-fab-icon">🛒</text>
-        <text class="cart-fab-text">购物车</text>
-        <text wx:if="{{cartCount > 0}}" class="cart-badge">{{cartCount}}</text>
     </view>
 </view>
