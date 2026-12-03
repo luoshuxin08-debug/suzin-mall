@@ -1,7 +1,7 @@
 <view class="page login-page">
     <view class="login-heading">
         <text class="login-mark">✦</text>
-        <text class="login-title">登录金三角修车mall</text>
+        <text class="login-title">登录 suzin修理日常</text>
         <text class="login-sub">登录后即可同步购物车与采购清单</text>
     </view>
 

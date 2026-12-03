@@ -2,27 +2,27 @@
     <view class="topbar">
         <view class="brand">
             <text class="brand-mark">✦</text>
-            <text class="brand-name">金三角修车mall</text>
+            <text class="brand-name">suzin修理日常</text>
         </view>
         <view class="nav">
             <navigator url="/pages/index/index" class="nav-link active" open-type="reLaunch">首页</navigator>
             <navigator url="/pages/products/products" class="nav-link">产品</navigator>
-            <navigator url="/pages/contact/contact" class="nav-link">联系我们</navigator>
+            <navigator url="/pages/contact/contact" class="nav-link">店铺信息</navigator>
         </view>
     </view>
 
     <view class="hero">
-        <text class="hero-kicker">JIANSANJIAO REPAIR MALL</text>
-        <text class="hero-title">修车配件 · 一站配齐</text>
-        <text class="hero-sub">打气筒、车篮、刹车片、维修工具……明码标价，即选即用。</text>
+        <text class="hero-kicker">SUZIN REPAIR NOTES</text>
+        <text class="hero-title">修车配件 · 修理日常</text>
+        <text class="hero-sub">打气筒、车篮、刹车片、维修工具……路过记下的配件小记。</text>
         <view class="hero-actions">
-            <navigator url="/pages/products/products" class="hero-btn primary">浏览全部配件</navigator>
-            <navigator url="/pages/contact/contact" class="hero-btn ghost">到店咨询</navigator>
+            <navigator url="/pages/products/products" class="hero-btn primary">看看全部配件</navigator>
+            <navigator url="/pages/contact/contact" class="hero-btn ghost">店铺信息</navigator>
         </view>
     </view>
 
     <view class="section-heading">
-        <text class="section-title">🛍 热销产品</text>
+        <text class="section-title">🛍 经典配件</text>
         <text class="section-line"></text>
     </view>
 
@@ -43,7 +43,7 @@
     <view class="state-card" wx:elif="{{loading}}">
         <view class="spinner"></view>
         <text class="state-title">正在加载配件</text>
-        <text class="state-description">马上为你呈现热销好物。</text>
+        <text class="state-description">马上为你呈现经典配件。</text>
     </view>
 
     <view class="state-card" wx:elif="{{error}}">
@@ -53,12 +53,12 @@
     </view>
 
     <view class="state-card" wx:else>
-        <text class="state-title">暂无热销配件</text>
-        <text class="state-description">新品正在上架，敬请期待。</text>
+        <text class="state-title">暂无经典配件</text>
+        <text class="state-description">记录还在整理中，稍后再来看看。</text>
     </view>
 
     <view class="section-heading contact-heading">
-        <text class="section-title">📍 联系我们</text>
+        <text class="section-title">📍 店铺信息</text>
         <text class="section-line"></text>
     </view>
 

@@ -2,7 +2,7 @@ const { cloud } = require('./utils/cloud');
 
 App({
     globalData: {
-        appName: '金三角修车mall',
+        appName: 'suzin修理日常',
         pendingPartId: null,
     },
     sessionPromise: null,

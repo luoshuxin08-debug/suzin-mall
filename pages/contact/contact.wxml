@@ -1,7 +1,7 @@
 <view class="page contact-page">
     <view class="contact-hero">
-        <text class="contact-title">📍 联系我们</text>
-        <text class="contact-sub">到店选购、安装咨询、配件询价都欢迎联系</text>
+        <text class="contact-title">📍 店铺信息</text>
+        <text class="contact-sub">路过记下的店铺信息，方便下次再来</text>
     </view>
 
     <view class="contact-grid">
@@ -24,10 +24,10 @@
     </view>
 
     <view class="service-card card">
-        <text class="service-title">店内服务</text>
-        <text class="service-line">· 自行车 / 电动自行车常用配件销售</text>
-        <text class="service-line">· 打气、补胎、刹车调试等现场咨询</text>
-        <text class="service-line">· 按采购清单快速配货</text>
+        <text class="service-title">店里看到的服务</text>
+        <text class="service-line">· 自行车 / 电动自行车常用配件</text>
+        <text class="service-line">· 打气、补胎、刹车调试等现场服务</text>
+        <text class="service-line">· 常用小件基本都能配到</text>
     </view>
 
     <view class="primary-button shop-button" bindtap="goProducts">去看看配件</view>

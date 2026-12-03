@@ -1,5 +1,5 @@
 {
-  "description": "金三角修车mall 原生微信小程序",
+  "description": "suzin修理日常 微信小程序",
   "packOptions": {
     "ignore": [
       {
@@ -39,7 +39,7 @@
   },
   "compileType": "miniprogram",
   "appid": "wxf425be2f1bee8492",
-  "projectname": "金三角修车mall",
+  "projectname": "suzin修理日常",
   "miniprogramRoot": "./",
   "simulatorPluginLibVersion": {},
   "editorSetting": {}
