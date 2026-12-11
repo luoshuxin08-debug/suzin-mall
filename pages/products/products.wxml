@@ -4,7 +4,7 @@
         <text class="heading-sub">按分类挑选，也可直接搜索关键字</text>
     </view>
 
-    <view class="my-record-bar" bindtap="onToggleMine">
+    <view wx:if="{{isAdmin}}" class="my-record-bar" bindtap="onToggleMine">
         <view class="my-record-link {{showOnlyMine ? 'active' : ''}}">
             <text>我记的配件<text wx:if="{{myCount > 0}}"> · {{myCount}}</text></text>
             <text class="my-record-arrow">{{showOnlyMine ? '显示全部' : '只看我的 ›'}}</text>
@@ -34,7 +34,7 @@
     <view class="product-grid" wx:if="{{visibleProducts.length > 0}}">
         <view class="product-card" wx:for="{{visibleProducts}}" wx:key="key" bindtap="goDetail" data-id="{{item.id}}" data-source="{{item.source}}">
             <image class="product-image" src="{{item.imagePath}}" mode="aspectFill" />
-            <view wx:if="{{item.source === 'user'}}" class="mine-tag">我记的</view>
+            <view wx:if="{{isAdmin && item.source === 'user'}}" class="mine-tag">我记的</view>
             <view class="product-info">
                 <view class="product-title-row">
                     <text class="product-name">{{item.name}}</text>
@@ -62,8 +62,50 @@
         <text class="state-description">换个关键字或分类试试吧。</text>
     </view>
 
-    <view class="add-fab" bindtap="goAddProduct">
-        <text class="add-fab-icon">＋</text>
-        <text class="add-fab-text">记一件</text>
+    <!-- 访客：低调的管理入口 -->
+    <view wx:if="{{!isAdmin}}" class="admin-entry" bindtap="openAdminAuth">
+        <text class="admin-entry-icon">⚙</text>
+    </view>
+
+    <!-- 管理员：右下角记一件 -->
+    <view wx:else class="admin-tools">
+        <view class="admin-tool-row">
+            <view class="admin-tool-chip" bindtap="openPwdModal">改密码</view>
+            <view class="admin-exit" bindtap="exitAdmin">退出管理</view>
+        </view>
+        <view class="add-fab" bindtap="goAddProduct">
+            <text class="add-fab-icon">＋</text>
+            <text class="add-fab-text">记一件</text>
+        </view>
+    </view>
+
+    <!-- 管理员验证弹窗 -->
+    <view wx:if="{{showAuthModal}}" class="auth-mask" bindtap="closeAuthModal">
+        <view class="auth-card" catchtap="noop">
+            <text class="auth-title">管理员验证</text>
+            <text class="auth-sub">输入管理密码以解锁编辑功能</text>
+            <input class="auth-input" type="text" password="{{true}}" placeholder="请输入管理密码" value="{{authInput}}" bindinput="onAuthInput" confirm-type="done" bindconfirm="submitAuth" />
+            <text wx:if="{{authError}}" class="auth-error">{{authError}}</text>
+            <view class="auth-actions">
+                <view class="auth-btn ghost" bindtap="closeAuthModal">取消</view>
+                <view class="auth-btn primary" bindtap="submitAuth">{{authSubmitting ? '验证中…' : '验证'}}</view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 修改密码弹窗 -->
+    <view wx:if="{{showPwdModal}}" class="auth-mask" bindtap="closePwdModal">
+        <view class="auth-card" catchtap="noop">
+            <text class="auth-title">修改管理密码</text>
+            <text class="auth-sub">验证旧密码后设置新密码</text>
+            <input class="auth-input auth-input-compact" type="text" password="{{true}}" placeholder="旧密码" value="{{pwdOld}}" bindinput="onPwdOldInput" />
+            <input class="auth-input auth-input-compact" type="text" password="{{true}}" placeholder="新密码（至少 4 位）" value="{{pwdNew}}" bindinput="onPwdNewInput" />
+            <input class="auth-input auth-input-compact" type="text" password="{{true}}" placeholder="再输一次新密码" value="{{pwdNewConfirm}}" bindinput="onPwdNewConfirmInput" />
+            <text wx:if="{{pwdError}}" class="auth-error">{{pwdError}}</text>
+            <view class="auth-actions">
+                <view class="auth-btn ghost" bindtap="closePwdModal">取消</view>
+                <view class="auth-btn primary" bindtap="submitPwdChange">{{pwdSubmitting ? '保存中…' : '保存'}}</view>
+            </view>
+        </view>
     </view>
 </view>

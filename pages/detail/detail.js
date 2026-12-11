@@ -1,11 +1,13 @@
 const { partsStore } = require('../../utils/stores');
 const { listUserProducts, removeUserProduct } = require('../../utils/user-products');
+const { isAdmin } = require('../../utils/admin');
 
 Page({
     data: {
         product: null,
         loading: true,
         error: '',
+        isAdmin: false,
     },
 
     partId: null,
@@ -14,6 +16,7 @@ Page({
     async onLoad(options) {
         this.partId = Number(options.id);
         this.source = options.source || 'builtin';
+        this.setData({ isAdmin: isAdmin() });
         await this.loadProduct();
     },
 
@@ -49,7 +52,7 @@ Page({
     },
 
     onRemove() {
-        if (!this.data.product) return;
+        if (!this.data.isAdmin || !this.data.product) return;
         wx.showModal({
             title: '删除这条记录',
             content: '删除后无法恢复，确定要删掉吗？',

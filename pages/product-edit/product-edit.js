@@ -2,6 +2,7 @@ const { partsStore } = require('../../utils/stores');
 const { listUserProducts, createUserProduct } = require('../../utils/user-products');
 const { isSignedIn, signInWithWechat } = require('../../utils/auth');
 const { pickCompressedImage } = require('../../utils/image-store');
+const { isAdmin } = require('../../utils/admin');
 
 Page({
     data: {
@@ -16,6 +17,12 @@ Page({
     },
 
     onLoad() {
+        // 守卫：非管理员不能进入新增页
+        if (!isAdmin()) {
+            wx.showToast({ title: '请先验证管理员身份', icon: 'none' });
+            setTimeout(() => wx.navigateBack(), 700);
+            return;
+        }
         this.loadCategories();
     },
 
@@ -86,6 +93,10 @@ Page({
 
     async onSave() {
         if (this.data.saving) return;
+        if (!isAdmin()) {
+            wx.showToast({ title: '管理员状态已失效，请重新验证', icon: 'none' });
+            return;
+        }
         const name = (this.data.name || '').trim();
         if (!name) {
             this.setData({ error: '先写下配件名字吧' });
