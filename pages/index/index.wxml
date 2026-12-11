@@ -61,7 +61,7 @@
         <view class="contact-card">
             <text class="contact-icon">⌖</text>
             <text class="contact-label">店铺地址</text>
-            <text class="contact-value">朔城俊光照明路171号</text>
+            <text class="contact-value">附城街道光明路171号</text>
         </view>
         <view class="contact-card" bindtap="makeCall">
             <text class="contact-icon">☎</text>
@@ -71,7 +71,7 @@
         <view class="contact-card">
             <text class="contact-icon">◷</text>
             <text class="contact-label">营业时间</text>
-            <text class="contact-value">每天 08:00-20:30</text>
+            <text class="contact-value">每天 08:00-22:00</text>
         </view>
     </view>
 </view>

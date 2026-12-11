@@ -4,6 +4,13 @@
         <text class="heading-sub">按分类挑选，也可直接搜索关键字</text>
     </view>
 
+    <view class="my-record-bar" bindtap="onToggleMine">
+        <view class="my-record-link {{showOnlyMine ? 'active' : ''}}">
+            <text>我记的配件<text wx:if="{{myCount > 0}}"> · {{myCount}}</text></text>
+            <text class="my-record-arrow">{{showOnlyMine ? '显示全部' : '只看我的 ›'}}</text>
+        </view>
+    </view>
+
     <view class="search-box">
         <text class="search-icon">⌕</text>
         <input class="search-input" value="{{keyword}}" placeholder="搜索打气筒、刹车片、扳手…" placeholder-class="search-placeholder" bindinput="onSearchInput" confirm-type="search" />
@@ -25,8 +32,9 @@
     </view>
 
     <view class="product-grid" wx:if="{{visibleProducts.length > 0}}">
-        <view class="product-card" wx:for="{{visibleProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="product-card" wx:for="{{visibleProducts}}" wx:key="key" bindtap="goDetail" data-id="{{item.id}}" data-source="{{item.source}}">
             <image class="product-image" src="{{item.imagePath}}" mode="aspectFill" />
+            <view wx:if="{{item.source === 'user'}}" class="mine-tag">我记的</view>
             <view class="product-info">
                 <view class="product-title-row">
                     <text class="product-name">{{item.name}}</text>
@@ -52,5 +60,10 @@
     <view class="state-card" wx:else>
         <text class="state-title">没有找到相关配件</text>
         <text class="state-description">换个关键字或分类试试吧。</text>
+    </view>
+
+    <view class="add-fab" bindtap="goAddProduct">
+        <text class="add-fab-icon">＋</text>
+        <text class="add-fab-text">记一件</text>
     </view>
 </view>

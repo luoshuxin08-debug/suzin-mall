@@ -15,6 +15,33 @@
     font-size: 24rpx;
 }
 
+.my-record-bar {
+    margin: 4rpx 0 20rpx;
+}
+
+.my-record-link {
+    display: flex;
+    height: 68rpx;
+    padding: 0 24rpx;
+    align-items: center;
+    justify-content: space-between;
+    border: 2rpx solid #2c4b63;
+    border-radius: 16rpx;
+    background: #1d3a52;
+    color: #b8c9d6;
+    font-size: 24rpx;
+}
+
+.my-record-link.active {
+    border-color: #f59e0b;
+    color: #f59e0b;
+}
+
+.my-record-arrow {
+    color: #f59e0b;
+    font-size: 22rpx;
+}
+
 .search-box {
     display: flex;
     height: 80rpx;
@@ -109,6 +136,7 @@
 }
 
 .product-card {
+    position: relative;
     box-sizing: border-box;
     width: calc((100% - 20rpx) / 2);
     overflow: hidden;
@@ -122,6 +150,46 @@
     width: 100%;
     height: 250rpx;
     background: #18334a;
+}
+
+.mine-tag {
+    position: absolute;
+    top: 12rpx;
+    left: 12rpx;
+    padding: 6rpx 14rpx;
+    border-radius: 10rpx;
+    background: rgba(245,158,11,0.92);
+    color: #142a3d;
+    font-size: 18rpx;
+    font-weight: 700;
+}
+
+.add-fab {
+    position: fixed;
+    right: 28rpx;
+    bottom: 40rpx;
+    z-index: 20;
+    display: flex;
+    height: 100rpx;
+    padding: 0 32rpx;
+    align-items: center;
+    border-radius: 50rpx;
+    background: #f59e0b;
+    box-shadow: 0 10rpx 30rpx rgba(0,0,0,0.35);
+}
+
+.add-fab-icon {
+    color: #142a3d;
+    font-size: 44rpx;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.add-fab-text {
+    margin-left: 12rpx;
+    color: #142a3d;
+    font-size: 26rpx;
+    font-weight: 700;
 }
 
 .product-info {

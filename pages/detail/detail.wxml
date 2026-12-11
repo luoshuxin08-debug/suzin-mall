@@ -6,20 +6,30 @@
             <view class="title-row">
                 <text class="detail-name">{{product.name}}</text>
                 <text wx:if="{{product.hot}}" class="hot-tag">经典</text>
+                <text wx:if="{{product.source === 'user'}}" class="mine-tag">我记的</text>
             </view>
-            <text class="detail-desc">{{product.description}}</text>
+            <text class="detail-category">{{product.category}}</text>
+            <text class="detail-desc">{{product.description || '（没写备注）'}}</text>
 
             <view wx:if="{{product.specList.length > 0}}" class="spec-list">
                 <text class="spec-item" wx:for="{{product.specList}}" wx:key="*this">{{item}}</text>
             </view>
         </view>
 
-        <view class="tips-card card">
+        <view wx:if="{{product.source === 'user'}}" class="tips-card card">
+            <text class="tips-title">我的记录</text>
+            <text class="tips-line">· 这条是自己记下的用过的配件</text>
+            <text wx:if="{{product.createdAt}}" class="tips-line">· 记于 {{product.createdAt}}</text>
+        </view>
+
+        <view wx:else class="tips-card card">
             <text class="tips-title">店里服务</text>
             <text class="tips-line">· 现场可试用，也能问安装</text>
-            <text class="tips-line">· 营业时间 08:00-20:30</text>
+            <text class="tips-line">· 营业时间 08:00-22:00</text>
             <text class="tips-line">· 电话 13729711002</text>
         </view>
+
+        <view wx:if="{{product.source === 'user'}}" class="remove-button" bindtap="onRemove">删除这条记录</view>
     </view>
 
     <view class="state-card" wx:elif="{{loading}}">

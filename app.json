@@ -3,7 +3,8 @@
     "pages/index/index",
     "pages/products/products",
     "pages/detail/detail",
-    "pages/contact/contact"
+    "pages/contact/contact",
+    "pages/product-edit/product-edit"
   ],
   "window": {
     "navigationBarTitleText": "suzin修理日常",

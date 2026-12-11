@@ -1,0 +1,39 @@
+<view class="page edit-page">
+    <view class="edit-intro">
+        <text class="edit-title">记一件用过的配件</text>
+        <text class="edit-sub">拍张图、写下名字和备注，方便下次翻出来看</text>
+    </view>
+
+    <view class="form-card card">
+        <view class="form-label">配件图片</view>
+        <view class="image-picker" bindtap="onPickImage">
+            <image wx:if="{{image}}" class="picked-image" src="{{image}}" mode="aspectFill" />
+            <view wx:else class="image-placeholder">
+                <text class="placeholder-icon">＋</text>
+                <text class="placeholder-text">点击选一张图片</text>
+            </view>
+            <view wx:if="{{image}}" class="image-retake">重新选择</view>
+        </view>
+
+        <view class="form-label">配件名字</view>
+        <input class="form-input" value="{{name}}" placeholder="例如：折叠打气筒" placeholder-class="form-placeholder" maxlength="40" bindinput="onNameInput" />
+
+        <view class="form-label">分类</view>
+        <view class="category-options">
+            <view class="category-option {{category === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="onCategoryTap" data-category="{{item}}">{{item}}</view>
+        </view>
+        <view class="custom-category-row">
+            <input class="custom-category-input" value="{{customCategory}}" placeholder="或输入新分类" placeholder-class="form-placeholder" maxlength="20" bindinput="onCustomCategoryInput" bindconfirm="onAddCustomCategory" />
+            <view class="custom-category-add" bindtap="onAddCustomCategory">新增</view>
+        </view>
+
+        <view class="form-label">备注信息</view>
+        <textarea class="form-textarea" value="{{description}}" placeholder="型号、使用感受、在哪买的……随便记" placeholder-class="form-placeholder" maxlength="500" bindinput="onDescriptionInput" />
+    </view>
+
+    <view class="save-button primary-button" bindtap="onSave">
+        <text wx:if="{{saving}}">正在保存…</text>
+        <text wx:else>保存记录</text>
+    </view>
+    <text wx:if="{{error}}" class="error-text">{{error}}</text>
+</view>

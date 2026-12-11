@@ -1,0 +1,155 @@
+.edit-intro {
+    display: flex;
+    margin: 12rpx 0 28rpx;
+    flex-direction: column;
+}
+
+.edit-title {
+    font-size: 42rpx;
+    font-weight: 700;
+}
+
+.edit-sub {
+    margin-top: 10rpx;
+    color: #9eb4c6;
+    font-size: 24rpx;
+}
+
+.form-card {
+    padding: 28rpx 24rpx;
+}
+
+.form-label {
+    margin: 8rpx 0 16rpx;
+    color: #eaf1f6;
+    font-size: 26rpx;
+    font-weight: 600;
+}
+
+.form-label:not(:first-child) {
+    margin-top: 34rpx;
+}
+
+.image-picker {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 360rpx;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2rpx dashed #3b5c76;
+    border-radius: 20rpx;
+    background: #18334a;
+}
+
+.picked-image {
+    width: 100%;
+    height: 100%;
+}
+
+.image-placeholder {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.placeholder-icon {
+    color: #f59e0b;
+    font-size: 72rpx;
+    line-height: 1;
+}
+
+.placeholder-text {
+    margin-top: 18rpx;
+    color: #9eb4c6;
+    font-size: 26rpx;
+}
+
+.image-retake {
+    position: absolute;
+    right: 16rpx;
+    bottom: 16rpx;
+    padding: 10rpx 20rpx;
+    border-radius: 12rpx;
+    background: rgba(15,34,51,0.85);
+    color: #f59e0b;
+    font-size: 22rpx;
+}
+
+.form-input,
+.form-textarea,
+.custom-category-input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20rpx 22rpx;
+    border: 2rpx solid #2c4b63;
+    border-radius: 14rpx;
+    background: #18334a;
+    color: #eaf1f6;
+    font-size: 26rpx;
+}
+
+.form-placeholder {
+    color: #7f98ab;
+}
+
+.form-textarea {
+    height: 200rpx;
+    line-height: 1.6;
+}
+
+.category-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16rpx;
+}
+
+.category-option {
+    padding: 12rpx 24rpx;
+    border: 2rpx solid #2c4b63;
+    border-radius: 30rpx;
+    background: #18334a;
+    color: #b8c9d6;
+    font-size: 24rpx;
+}
+
+.category-option.active {
+    border-color: #f59e0b;
+    background: rgba(245,158,11,0.16);
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.custom-category-row {
+    display: flex;
+    margin-top: 18rpx;
+    align-items: center;
+    gap: 14rpx;
+}
+
+.custom-category-input {
+    flex: 1;
+}
+
+.custom-category-add {
+    flex-shrink: 0;
+    padding: 20rpx 28rpx;
+    border: 2rpx solid #f59e0b;
+    border-radius: 14rpx;
+    color: #f59e0b;
+    font-size: 24rpx;
+    font-weight: 600;
+}
+
+.save-button {
+    margin-top: 32rpx;
+}
+
+.error-text {
+    display: block;
+    margin-top: 20rpx;
+    color: #ff8a8a;
+    font-size: 24rpx;
+    text-align: center;
+}
