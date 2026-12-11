@@ -24,14 +24,16 @@
     <view class="section-heading">
         <text class="section-title">🛍 经典配件</text>
         <text class="section-line"></text>
+        <view class="featured-manage" bindtap="manageFeatured">⚙ 管理经典</view>
     </view>
 
     <view class="product-grid" wx:if="{{hotProducts.length > 0}}">
-        <view class="product-card" wx:for="{{hotProducts}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="product-card" wx:for="{{hotProducts}}" wx:key="key" bindtap="goDetail" data-id="{{item.id}}" data-source="{{item.source}}">
             <image class="product-image" src="{{item.imagePath}}" mode="aspectFill" />
             <view class="product-info">
                 <text class="product-name">{{item.name}}</text>
             </view>
+            <view wx:if="{{item.source === 'user'}}" class="featured-mine-tag">我记的</view>
         </view>
     </view>
 
@@ -50,6 +52,19 @@
     <view class="state-card" wx:else>
         <text class="state-title">暂无经典配件</text>
         <text class="state-description">记录还在整理中，稍后再来看看。</text>
+    </view>
+
+    <view class="auth-mask" wx:if="{{showAuthModal}}" bindtap="closeAuthModal">
+        <view class="auth-card" catchtap="noop">
+            <text class="auth-title">管理经典配件</text>
+            <text class="auth-sub">请输入管理员密码解锁编辑</text>
+            <input class="auth-input" type="text" password="{{true}}" placeholder="请输入管理密码" value="{{authInput}}" bindinput="onAuthInput" />
+            <text wx:if="{{authError}}" class="auth-error">{{authError}}</text>
+            <view class="auth-actions">
+                <view class="auth-btn ghost" bindtap="closeAuthModal">取消</view>
+                <view class="auth-btn primary {{authSubmitting ? 'disabled' : ''}}" bindtap="submitAuth">{{authSubmitting ? '验证中…' : '验证'}}</view>
+            </view>
+        </view>
     </view>
 
     <view class="section-heading contact-heading">
