@@ -1,40 +1,52 @@
+.edit-page {
+    padding-left: 20rpx;
+    padding-right: 20rpx;
+    padding-bottom: calc(240rpx + env(safe-area-inset-bottom));
+}
+
 .edit-intro {
     display: flex;
-    margin: 12rpx 0 28rpx;
+    margin: 8rpx 4rpx 24rpx;
     flex-direction: column;
 }
 
 .edit-title {
-    font-size: 42rpx;
+    font-size: 40rpx;
     font-weight: 700;
+    line-height: 1.3;
 }
 
 .edit-sub {
-    margin-top: 10rpx;
+    margin-top: 8rpx;
     color: #9eb4c6;
     font-size: 24rpx;
+    line-height: 1.5;
 }
 
 .form-card {
-    padding: 28rpx 24rpx;
+    box-sizing: border-box;
+    margin-bottom: 24rpx;
+    padding: 24rpx 20rpx 28rpx;
 }
 
 .form-label {
-    margin: 8rpx 0 16rpx;
+    margin: 4rpx 0 14rpx;
     color: #eaf1f6;
-    font-size: 26rpx;
+    font-size: 27rpx;
     font-weight: 600;
+    line-height: 1.4;
 }
 
 .form-label:not(:first-child) {
-    margin-top: 34rpx;
+    margin-top: 30rpx;
 }
 
 .image-picker {
     position: relative;
     display: flex;
+    box-sizing: border-box;
     width: 100%;
-    height: 360rpx;
+    min-height: 400rpx;
     align-items: center;
     justify-content: center;
     overflow: hidden;
@@ -43,9 +55,19 @@
     background: #18334a;
 }
 
+.image-picker.has-image {
+    height: auto;
+    padding: 12rpx;
+    border-style: solid;
+    border-color: #2c4b63;
+    background: #122b40;
+}
+
 .picked-image {
+    display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    border-radius: 12rpx;
 }
 
 .image-placeholder {
@@ -68,88 +90,113 @@
 
 .image-retake {
     position: absolute;
-    right: 16rpx;
-    bottom: 16rpx;
-    padding: 10rpx 20rpx;
+    right: 24rpx;
+    bottom: 24rpx;
+    padding: 12rpx 22rpx;
     border-radius: 12rpx;
-    background: rgba(15,34,51,0.85);
+    background: rgba(15, 34, 51, 0.88);
     color: #f59e0b;
     font-size: 22rpx;
 }
 
 .form-input,
-.form-textarea,
 .custom-category-input {
     box-sizing: border-box;
     width: 100%;
-    padding: 20rpx 22rpx;
+    height: 88rpx;
+    padding: 0 24rpx;
     border: 2rpx solid #2c4b63;
     border-radius: 14rpx;
     background: #18334a;
     color: #eaf1f6;
-    font-size: 26rpx;
+    font-size: 27rpx;
+    line-height: 84rpx;
 }
 
 .form-placeholder {
-    color: #7f98ab;
+    color: #a9bfd0;
 }
 
 .form-textarea {
-    height: 200rpx;
-    line-height: 1.6;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 220rpx;
+    padding: 20rpx 24rpx;
+    border: 2rpx solid #2c4b63;
+    border-radius: 14rpx;
+    background: #18334a;
+    color: #eaf1f6;
+    font-size: 27rpx;
+    line-height: 1.7;
 }
 
 .category-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 16rpx;
+    gap: 14rpx;
 }
 
 .category-option {
-    padding: 12rpx 24rpx;
+    padding: 14rpx 24rpx;
     border: 2rpx solid #2c4b63;
     border-radius: 30rpx;
     background: #18334a;
     color: #b8c9d6;
-    font-size: 24rpx;
+    font-size: 25rpx;
+    line-height: 1.3;
 }
 
 .category-option.active {
     border-color: #f59e0b;
-    background: rgba(245,158,11,0.16);
+    background: rgba(245, 158, 11, 0.16);
     color: #f59e0b;
     font-weight: 600;
 }
 
 .custom-category-row {
     display: flex;
-    margin-top: 18rpx;
+    margin-top: 16rpx;
     align-items: center;
-    gap: 14rpx;
+    gap: 12rpx;
 }
 
 .custom-category-input {
     flex: 1;
+    min-width: 0;
 }
 
 .custom-category-add {
+    box-sizing: border-box;
+    display: flex;
     flex-shrink: 0;
-    padding: 20rpx 28rpx;
+    height: 88rpx;
+    align-items: center;
+    justify-content: center;
+    padding: 0 28rpx;
     border: 2rpx solid #f59e0b;
     border-radius: 14rpx;
     color: #f59e0b;
-    font-size: 24rpx;
+    font-size: 25rpx;
     font-weight: 600;
 }
 
 .save-button {
-    margin-top: 32rpx;
+    position: fixed;
+    right: 20rpx;
+    left: 20rpx;
+    z-index: 10;
+    height: 88rpx;
+    margin-top: 0;
+    font-size: 30rpx;
+    bottom: 24rpx;
+    bottom: calc(24rpx + env(safe-area-inset-bottom));
 }
 
 .error-text {
     display: block;
-    margin-top: 20rpx;
+    margin: 20rpx 0 8rpx;
     color: #ff8a8a;
     font-size: 24rpx;
+    line-height: 1.5;
     text-align: center;
 }

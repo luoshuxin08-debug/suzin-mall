@@ -6,8 +6,8 @@
 
     <view class="form-card card">
         <view class="form-label">配件图片</view>
-        <view class="image-picker" bindtap="onPickImage">
-            <image wx:if="{{image}}" class="picked-image" src="{{image}}" mode="aspectFill" />
+        <view class="image-picker {{image ? 'has-image' : ''}}" bindtap="onPickImage">
+            <image wx:if="{{image}}" class="picked-image" src="{{image}}" mode="widthFix" />
             <view wx:else class="image-placeholder">
                 <text class="placeholder-icon">＋</text>
                 <text class="placeholder-text">点击选一张图片</text>
@@ -16,19 +16,19 @@
         </view>
 
         <view class="form-label">配件名字</view>
-        <input class="form-input" value="{{name}}" placeholder="例如：折叠打气筒" placeholder-class="form-placeholder" maxlength="40" bindinput="onNameInput" />
+        <input class="form-input" value="{{name}}" placeholder="例如：折叠打气筒" placeholder-class="form-placeholder" maxlength="40" confirm-type="done" bindinput="onNameInput" />
 
         <view class="form-label">分类</view>
         <view class="category-options">
             <view class="category-option {{category === item ? 'active' : ''}}" wx:for="{{categories}}" wx:key="*this" bindtap="onCategoryTap" data-category="{{item}}">{{item}}</view>
         </view>
         <view class="custom-category-row">
-            <input class="custom-category-input" value="{{customCategory}}" placeholder="或输入新分类" placeholder-class="form-placeholder" maxlength="20" bindinput="onCustomCategoryInput" bindconfirm="onAddCustomCategory" />
+            <input class="custom-category-input" value="{{customCategory}}" placeholder="或输入新分类" placeholder-class="form-placeholder" maxlength="20" confirm-type="done" bindinput="onCustomCategoryInput" bindconfirm="onAddCustomCategory" />
             <view class="custom-category-add" bindtap="onAddCustomCategory">新增</view>
         </view>
 
         <view class="form-label">备注信息</view>
-        <textarea class="form-textarea" value="{{description}}" placeholder="型号、使用感受、在哪买的……随便记" placeholder-class="form-placeholder" maxlength="500" bindinput="onDescriptionInput" />
+        <textarea class="form-textarea" value="{{description}}" placeholder="型号、使用感受、在哪买的……随便记" placeholder-class="form-placeholder" maxlength="500" auto-height show-confirm-bar="{{false}}" bindinput="onDescriptionInput" />
     </view>
 
     <view class="save-button primary-button" bindtap="onSave">
